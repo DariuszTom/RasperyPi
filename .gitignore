@@ -1,0 +1,53 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+artifacts/
+TestResults/
+*.binlog
+
+# IDE / tooling
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.swp
+*.DotSettings.user
+.github/modernize/
+
+# Build / package caches
+*.nuget.props
+*.nuget.targets
+project.lock.json
+packages/
+.dotnet/
+BenchmarkDotNet.Artifacts/
+
+# Code coverage / analysis
+coverage/
+coverage.*.xml
+*.coverage
+*.coveragexml
+.sonarqube/
+
+# Secrets & local config — never commit
+appsettings.*.local.json
+appsettings.Production.json
+*.env
+!*.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.snk
+secrets.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

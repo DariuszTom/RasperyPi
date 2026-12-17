@@ -1,0 +1,26 @@
+[Unit]
+Description=PiProxy - YARP reverse proxy (Azure -> Pi -> web)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=piproxy
+Group=piproxy
+WorkingDirectory=/opt/piproxy
+ExecStart=/opt/piproxy/PiProxy
+Restart=always
+RestartSec=5
+EnvironmentFile=/etc/piproxy/piproxy.env
+Environment=DOTNET_gcServer=0
+Environment=ASPNETCORE_ENVIRONMENT=Production
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/piproxy
+
+[Install]
+WantedBy=multi-user.target
