@@ -43,7 +43,7 @@ sudo cat /etc/piproxy/piproxy.env   # copy the generated ProxyAuth__ApiKey into 
 
 ## Adding a target
 
-Add a route + cluster pair under `ReverseProxy` in `appsettings.json`. Keep the `RequestHeaderRemove: X-Proxy-Key` transform so the secret is never forwarded upstream, and `X-Forwarded: Off` + `RequestHeaderRemove: Forwarded` so the upstream never learns the original caller's IP/host.
+Add a route + cluster pair under `ReverseProxy` in `appsettings.json`. Keep the `RequestHeaderRemove: X-Proxy-Key` transform so the secret is never forwarded upstream, and `X-Forwarded: Off` + `RequestHeaderRemove: Forwarded` so the upstream never learns the original caller's IP/host. Response-side scrubbing (`Server`, `X-Powered-By`, `x-ms-*`, `X-Azure-*`, ARRAffinity cookies, etc.) is applied globally in `Program.cs` via `UpstreamFingerprintHeaders`, so callers cannot tell what platform hosts the upstream. `Location` headers on redirects are rewritten too (`LocationRewriter`): absolute URLs pointing at the cluster's destination host or any `*.azurecontainerapps.io` / `*.azurewebsites.net` / `*.azurefd.net` host become `<scheme>://<pi-host>/<route-prefix>/...`, and root-relative redirects get the route prefix re-attached.
 
 ## Exposing the Pi to Azure
 
