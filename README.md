@@ -43,7 +43,7 @@ sudo cat /etc/piproxy/piproxy.env   # copy the generated ProxyAuth__ApiKey into 
 
 ## Adding a target
 
-Add a route + cluster pair under `ReverseProxy` in `appsettings.json`. Keep the `RequestHeaderRemove: X-Proxy-Key` transform so the secret is never forwarded upstream.
+Add a route + cluster pair under `ReverseProxy` in `appsettings.json`. Keep the `RequestHeaderRemove: X-Proxy-Key` transform so the secret is never forwarded upstream, and `X-Forwarded: Off` + `RequestHeaderRemove: Forwarded` so the upstream never learns the original caller's IP/host.
 
 ## Exposing the Pi to Azure
 
