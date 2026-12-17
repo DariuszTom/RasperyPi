@@ -22,8 +22,9 @@ Azure Container App ──tunnel──▶ Pi :5000 (PiProxy) ──▶ https://h
 ```powershell
 $env:ProxyAuth__ApiKey = "dev-key"
 dotnet run --project src/PiProxy
-curl http://localhost:5000/healthz
-curl -H "X-Proxy-Key: dev-key" http://localhost:5000/httpbin/get
+# In Windows PowerShell `curl` is an alias for Invoke-WebRequest — use curl.exe
+curl.exe http://localhost:5000/healthz
+curl.exe -H "X-Proxy-Key: dev-key" http://localhost:5000/httpbin/get
 ```
 
 ## Deploy to the Pi
